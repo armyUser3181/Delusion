@@ -54,5 +54,9 @@ export class Builder {
  * @param {Builder} builder 
  */
 function system_prosses(builder) {
+    /**
+     * @type {Map<string, string} prog
+     */
+    const prog = builder.value.lecode;
     
 }
