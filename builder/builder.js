@@ -8,28 +8,31 @@ export class Builder {
     constructor() {
         this.title_default = () => 'null';
         this.focus_default = () => new Array();
-        this.value = {};
-        this.value.lecode = new Map();
-        this.value.title = this.title_default();
-        this.value.focus = this.focus_default();
-        this.count = 0;
+        const file = {}, line = {};
+        file.title = new Array();
+        file.lecoder = new Map();
+        file.tecoder = new Map();
+        line.title = this.title_default();
+        line.focus = this.focus_default();
+        this.file = file;
+        this.line = line;
         this.back = null;
     }
 
     set title(name) {
-        this.value.title = name;
-        this.value.focus = new Array();
+        this.line.title = name;
+        this.line.focus = new Array();
     }
 
     set push(value) {
-        this.value.focus.push(value);
+        this.line.focus.push(value);
     }
 
     get load() {
-        this.back = [this.value.title, this.value.focus];
-        this.value.lecode.set(...this.back);
-        this.count += 1;
-        return this.value.title;
+        this.back = [this.line.title, this.line.focus];
+        this.file.title.push( this.line.title );
+        this.file.lecoder.set(...this.back);
+        return this.line.title;
     }
 
     get seek() {
@@ -37,11 +40,11 @@ export class Builder {
     }
 
     get list() {
-        return [ ...this.value.lecode ];
+        return [ ...this.file.lecoder ];
     }
 
     get length() {
-        return this.count;
+        return this.file.title.length;
     }
 
     get start() {
@@ -57,6 +60,6 @@ function system_prosses(builder) {
     /**
      * @type {Map<string, string} prog
      */
-    const prog = builder.value.lecode;
+    const prog = builder.file.lecoder;
     
 }
